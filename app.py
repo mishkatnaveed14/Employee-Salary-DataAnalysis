@@ -356,9 +356,6 @@ def inject_styles() -> None:
             box-shadow: 0 5px 18px rgba(23, 50, 77, 0.045);
             padding: 0.25rem;
         }
-        [data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stPlotlyChart"]) {
-            padding: 0.75rem !important;
-        }
         [data-testid="stPlotlyChart"],
         [data-testid="stPlotlyChart"] > div {
             background: #FFFFFF !important;
@@ -837,7 +834,7 @@ def finish_figure(fig: go.Figure, title: str, height: int = 370) -> go.Figure:
         template="salary_insights",
         title={
             "text": title,
-            "x": 0,
+            "x": 0.03,
             "xanchor": "left",
             "font": {"family": "Inter, Arial, sans-serif", "color": NAVY, "size": 16},
         },
