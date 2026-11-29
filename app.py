@@ -194,7 +194,7 @@ def inject_styles() -> None:
         }
         .block-container {
             max-width: 1440px;
-            padding-top: 2.25rem;
+            padding-top: 3.25rem;
             padding-bottom: 3rem;
         }
         h1, h2, h3 {
