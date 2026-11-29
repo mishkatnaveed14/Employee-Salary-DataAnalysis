@@ -108,6 +108,17 @@ def inject_styles() -> None:
         [data-testid="stHeader"] {
             background: rgba(246, 248, 250, 0.92);
         }
+        @media (hover: hover) {
+            [data-testid="stHeader"] {
+                position: fixed;
+                transform: translateY(calc(-100% + 6px));
+                transition: transform 180ms ease;
+            }
+            [data-testid="stHeader"]:hover,
+            [data-testid="stHeader"]:focus-within {
+                transform: translateY(0);
+            }
+        }
         [data-testid="stAppDeployButton"] {
             display: none !important;
         }
@@ -183,7 +194,7 @@ def inject_styles() -> None:
         }
         .block-container {
             max-width: 1440px;
-            padding-top: 1.2rem;
+            padding-top: 2.25rem;
             padding-bottom: 3rem;
         }
         h1, h2, h3 {
