@@ -55,7 +55,7 @@ def configure_plotly_template() -> None:
             colorway=[ACCENT, NAVY, ACCENT_LIGHT, SLATE],
             paper_bgcolor=SURFACE,
             plot_bgcolor=SURFACE,
-            margin={"l": 16, "r": 18, "t": 50, "b": 18},
+            margin={"l": 82, "r": 24, "t": 54, "b": 48},
             xaxis={
                 "showgrid": False,
                 "zeroline": False,
@@ -263,6 +263,7 @@ def inject_styles() -> None:
             color: #17324D !important;
             background: #FFFFFF !important;
             box-shadow: 0 2px 8px rgba(23, 50, 77, 0.08);
+            border-bottom: 2px solid #2B8190 !important;
         }
         [data-testid="stTabs"] [role="tab"] p {
             margin: 0;
@@ -644,9 +645,11 @@ def apply_inr_ticks(
     figure.update_layout(
         **{
             axis: {
+                "automargin": True,
                 "tickmode": "array",
                 "tickvals": tick_values,
                 "ticktext": [format_inr_tick(float(value)) for value in tick_values],
+                "tickfont": {"color": SLATE, "size": 11},
             }
         }
     )
