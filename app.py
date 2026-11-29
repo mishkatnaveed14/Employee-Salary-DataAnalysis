@@ -111,12 +111,49 @@ def inject_styles() -> None:
         @media (hover: hover) {
             [data-testid="stHeader"] {
                 position: fixed;
-                transform: translateY(calc(-100% + 6px));
+                transform: translateY(calc(-100% + 14px)) !important;
                 transition: transform 180ms ease;
             }
             [data-testid="stHeader"]:hover,
             [data-testid="stHeader"]:focus-within {
-                transform: translateY(0);
+                transform: translateY(0) !important;
+            }
+            [data-testid="stHeader"]::after {
+                position: absolute;
+                z-index: 0;
+                bottom: 0;
+                left: 50%;
+                width: 42px;
+                height: 14px;
+                border: 1px solid #D7E8EC;
+                border-top: 0;
+                border-radius: 0 0 8px 8px;
+                background: #F0F7F8;
+                box-shadow: 0 3px 8px rgba(23, 50, 77, 0.1);
+                content: "";
+                transform: translateX(-50%);
+                pointer-events: none;
+                transition: opacity 160ms ease;
+            }
+            [data-testid="stHeader"]::before {
+                position: absolute;
+                z-index: 1;
+                bottom: 5px;
+                left: 50%;
+                width: 7px;
+                height: 7px;
+                border-right: 2px solid #2B8190;
+                border-bottom: 2px solid #2B8190;
+                content: "";
+                transform: translateX(-50%) rotate(45deg);
+                pointer-events: none;
+                transition: opacity 160ms ease;
+            }
+            [data-testid="stHeader"]:hover::before,
+            [data-testid="stHeader"]:hover::after,
+            [data-testid="stHeader"]:focus-within::before,
+            [data-testid="stHeader"]:focus-within::after {
+                opacity: 0 !important;
             }
         }
         [data-testid="stAppDeployButton"] {
