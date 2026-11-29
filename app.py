@@ -144,6 +144,16 @@ def inject_styles() -> None:
             border-color: #C9D7DE !important;
             color: #17324D !important;
         }
+        [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] > div {
+            background: #FFFFFF !important;
+            border: 1px solid #C9D7DE !important;
+            color: #17324D !important;
+            box-shadow: none !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stMultiSelect"] input {
+            color: #17324D !important;
+            -webkit-text-fill-color: #17324D !important;
+        }
         .sidebar-heading {
             display: flex;
             align-items: center;
@@ -213,66 +223,77 @@ def inject_styles() -> None:
         }
         .dashboard-hero h1 {
             color: #17324D;
-            white-space: nowrap;
+            white-space: normal;
             font-size: clamp(1.65rem, 2.4vw, 2.15rem);
         }
-        [data-testid="stTabs"] [data-baseweb="tab-list"] {
-            display: grid !important;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 0.25rem;
-            border-bottom: 0;
+        [data-testid="stTabs"] [role="tablist"] {
+            display: flex;
+            align-items: stretch;
+            gap: 0.35rem;
+            width: 100%;
+            overflow-x: auto;
             padding: 0.35rem;
+            border: 1px solid #DDE7EC;
             border-radius: 13px;
             background: #E7EEF2;
-            width: 100%;
-            overflow: hidden;
+            scrollbar-width: thin;
         }
-        [data-testid="stTabs"] button[role="tab"] {
-            color: #64748B;
-            font-weight: 600;
-            min-width: 0;
-            width: 100%;
-            padding: 0.65rem 0.45rem;
-            border-radius: 9px;
-            border: 0;
-            background: transparent;
-            font-size: 0.82rem;
-            text-align: center;
+        [data-testid="stTabs"] [role="tab"] {
+            flex: 1 0 auto;
+            min-width: max-content;
+            padding: 0.62rem 0.85rem;
+            border: 0 !important;
+            border-radius: 9px 9px 7px 7px;
+            color: #526579 !important;
+            background: transparent !important;
+            font-size: 0.86rem;
+            font-weight: 650;
             white-space: nowrap;
+            transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
         }
-        [data-testid="stTabs"] button[role="tab"] p {
-            overflow: hidden;
-            text-overflow: ellipsis;
+        [data-testid="stTabs"] [role="tab"]:hover {
+            color: #17324D !important;
+            background: #F7FAFB !important;
+        }
+        [data-testid="stTabs"] [role="tab"][aria-selected="true"] {
+            color: #17324D !important;
+            background: #FFFFFF !important;
+            box-shadow: 0 2px 8px rgba(23, 50, 77, 0.08);
+        }
+        [data-testid="stTabs"] [role="tab"] p {
+            margin: 0;
             white-space: nowrap;
-        }
-        [data-testid="stTabs"] button[aria-selected="true"] {
-            color: #17324D;
-            background: #FFFFFF;
-            box-shadow: 0 3px 10px rgba(23, 50, 77, 0.08);
-            border-bottom-color: transparent;
         }
         [data-testid="stMetric"] {
             min-height: 112px;
-            padding: 16px 16px 14px;
+            padding: 14px 14px 12px;
             border: 1px solid #DEE7EC;
             border-radius: 14px;
             background: #FFFFFF;
             box-shadow: 0 5px 18px rgba(23, 50, 77, 0.055);
+            animation: fadeSlideUp 420ms ease-out both;
+            transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+        }
+        [data-testid="stMetric"]:hover {
+            transform: translateY(-3px);
+            border-color: #C6D8E1;
+            box-shadow: 0 10px 24px rgba(23, 50, 77, 0.10);
         }
         [data-testid="stMetricLabel"] p {
             color: #64748B;
-            font-size: 0.68rem;
+            font-size: 0.72rem;
             font-weight: 700;
-            letter-spacing: 0.045em;
-            text-transform: uppercase;
+            letter-spacing: 0.01em;
             line-height: 1.25;
-            min-height: 34px;
             white-space: normal;
+            overflow-wrap: normal;
+            word-break: normal;
         }
         [data-testid="stMetricValue"] {
             color: #17324D;
-            font-size: clamp(1.35rem, 2vw, 1.75rem);
+            font-size: clamp(0.95rem, 1.5vw, 1.45rem);
             font-weight: 750;
+            white-space: nowrap;
         }
         [data-testid="stVerticalBlockBorderWrapper"] {
             border: 1px solid #DEE7EC !important;
@@ -280,94 +301,6 @@ def inject_styles() -> None:
             background: #FFFFFF !important;
             box-shadow: 0 5px 18px rgba(23, 50, 77, 0.045);
             padding: 0.25rem;
-        }
-        [data-testid="stPills"] {
-            width: 100%;
-            margin: 0.15rem 0 0.65rem;
-            padding: 0.35rem;
-            border-radius: 13px;
-            background: #E7EEF2;
-            display: flex !important;
-            flex-wrap: nowrap !important;
-            gap: 0.25rem;
-        }
-        [data-testid="stPills"] [role="radio"] {
-            flex: 1 1 0;
-            width: 100% !important;
-            justify-content: center;
-            min-width: 0 !important;
-            border: 0 !important;
-            border-radius: 9px !important;
-            color: #64748B !important;
-            background: transparent !important;
-            font-size: 0.72rem;
-            font-weight: 650;
-            padding: 0.58rem 0.25rem !important;
-            box-shadow: none !important;
-            transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
-        }
-        [data-testid="stPills"] [role="radio"][aria-checked="true"] {
-            color: #17324D !important;
-            background: #FFFFFF !important;
-            box-shadow: 0 3px 10px rgba(23, 50, 77, 0.08);
-            outline: none !important;
-        }
-        [data-testid="stPills"] [role="radio"]:hover {
-            color: #17324D !important;
-            background: #F8FBFC !important;
-            border: 0 !important;
-            box-shadow: 0 2px 8px rgba(23, 50, 77, 0.06) !important;
-        }
-        [data-testid="stPills"] [role="radio"][aria-checked="true"]:hover {
-            color: #17324D !important;
-            background: #FFFFFF !important;
-        }
-        [data-testid="stPills"] [role="radio"]:focus,
-        [data-testid="stPills"] [role="radio"]:focus-visible {
-            outline: none !important;
-            box-shadow: 0 0 0 2px #D6E5EA !important;
-        }
-        [data-testid="stPills"] [role="radio"] p {
-            margin: 0 !important;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        [data-testid="stPills"] [role="radiogroup"] {
-            display: grid !important;
-            grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            flex-wrap: nowrap !important;
-            gap: 0.2rem !important;
-            overflow: hidden !important;
-        }
-        [data-testid="stPills"] [role="radio"],
-        [data-testid="stPills"] [role="radio"] * {
-            color: #526579 !important;
-            -webkit-text-fill-color: #526579 !important;
-            border: 0 !important;
-            outline: none !important;
-        }
-        [data-testid="stPills"] [role="radio"][aria-checked="true"],
-        [data-testid="stPills"] [role="radio"][aria-checked="true"] * {
-            color: #17324D !important;
-            -webkit-text-fill-color: #17324D !important;
-            background: transparent !important;
-        }
-        [data-testid="stPills"] [role="radio"][aria-checked="true"] {
-            background: #FFFFFF !important;
-            box-shadow: 0 3px 10px rgba(23, 50, 77, 0.08) !important;
-            border-radius: 9px !important;
-            border: 0 !important;
-        }
-        [data-testid="stPills"] [role="radio"][aria-checked="true"]:focus,
-        [data-testid="stPills"] [role="radio"][aria-checked="true"]:focus-visible,
-        [data-testid="stPills"] [role="radio"]:focus,
-        [data-testid="stPills"] [role="radio"]:focus-visible {
-            border: 0 !important;
-            outline: none !important;
-            box-shadow: 0 3px 10px rgba(23, 50, 77, 0.08) !important;
         }
         [data-testid="stPlotlyChart"],
         [data-testid="stPlotlyChart"] > div {
@@ -431,11 +364,15 @@ def inject_styles() -> None:
             line-height: 1.65;
         }
         .result-card {
-            min-height: 90px;
+            min-height: 110px;
+            height: 100%;
             padding: 0.9rem 1rem;
             border: 1px solid #E3EAF0;
             border-radius: 13px;
             background: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
         .result-card span {
             display: block;
@@ -466,33 +403,20 @@ def inject_styles() -> None:
                 scroll-behavior: auto !important;
             }
         }
-        @media (max-width: 760px) {
+        @media (max-width: 1000px) {
             .block-container {
                 padding-left: 1rem;
                 padding-right: 1rem;
             }
-            .dashboard-hero h1 {
-                white-space: normal;
-            }
-            [data-testid="stHorizontalBlock"] {
+            [data-testid="stHorizontalBlock"]:has([data-testid="stPlotlyChart"]) {
                 flex-wrap: wrap;
             }
-            [data-testid="stHorizontalBlock"] > [data-testid="column"] {
+            [data-testid="stHorizontalBlock"]:has([data-testid="stPlotlyChart"]) > [data-testid="column"] {
                 min-width: 100% !important;
             }
-            [data-testid="stTabs"] [data-baseweb="tab-list"] {
-                display: flex !important;
-                gap: 0.15rem;
-                overflow-x: auto;
-                scrollbar-width: thin;
-            }
-            [data-testid="stTabs"] button[role="tab"] {
-                flex: 0 0 auto;
-                width: auto;
-                min-width: 105px;
-                padding: 0.5rem 0.6rem;
-                font-size: 0.78rem;
-                white-space: nowrap;
+            [data-testid="stTabs"] [role="tab"] {
+                padding: 0.55rem 0.7rem;
+                font-size: 0.8rem;
             }
             .takeaway {
                 align-items: flex-start;
@@ -625,12 +549,12 @@ def sidebar_filters(data: pd.DataFrame) -> dict[str, Any]:
         maximum = float(data[BASE_SALARY].max())
         if minimum < maximum:
             selections["salary_range"] = st.sidebar.slider(
-                "Base salary range",
+                "Base salary range (INR)",
                 min_value=minimum,
                 max_value=maximum,
                 value=(minimum, maximum),
                 step=max((maximum - minimum) / 250, 1.0),
-                format="%.0f",
+                format="₹%.0f",
                 help="The range uses the notebook-cleaned salary values.",
             )
         else:
@@ -665,6 +589,63 @@ def apply_filters(data: pd.DataFrame, selections: dict[str, Any]) -> pd.DataFram
 def format_number(value: float, decimals: int = 0) -> str:
     """Format values consistently without assuming a currency unit."""
     return f"{value:,.{decimals}f}"
+
+
+def format_indian_number(value: float, decimals: int = 2) -> str:
+    """Format a number with Indian digit grouping without changing its value."""
+    formatted = f"{abs(value):.{decimals}f}"
+    whole, separator, fraction = formatted.partition(".")
+    if len(whole) > 3:
+        groups = [whole[-3:]]
+        remaining = whole[:-3]
+        while remaining:
+            groups.insert(0, remaining[-2:])
+            remaining = remaining[:-2]
+        whole = ",".join(groups)
+    sign = "-" if value < 0 else ""
+    return f"{sign}{whole}{separator}{fraction}"
+
+
+def format_inr_value(value: float, decimals: int = 2) -> str:
+    """Format a source salary value as rupees with Indian digit grouping."""
+    return f"₹{format_indian_number(value, decimals)}"
+
+
+def format_inr_tick(value: float) -> str:
+    """Compact Plotly tick labels while retaining the INR unit."""
+    if abs(value) >= 10_000_000:
+        return f"₹{value / 10_000_000:.1f} Cr"
+    if abs(value) >= 100_000:
+        return f"₹{value / 100_000:.1f} L"
+    return format_inr_value(value, 0)
+
+
+def apply_inr_ticks(
+    figure: go.Figure,
+    axis: str,
+    values: pd.Series | np.ndarray,
+    *,
+    include_zero: bool = False,
+) -> None:
+    """Set readable, consistently formatted rupee ticks for a chart axis."""
+    numeric = pd.to_numeric(pd.Series(values), errors="coerce").dropna()
+    if numeric.empty:
+        return
+    low = float(numeric.min())
+    high = float(numeric.max())
+    if include_zero:
+        low = min(low, 0.0)
+        high = max(high, 0.0)
+    tick_values = [low] if low == high else np.linspace(low, high, 5).tolist()
+    figure.update_layout(
+        **{
+            axis: {
+                "tickmode": "array",
+                "tickvals": tick_values,
+                "ticktext": [format_inr_tick(float(value)) for value in tick_values],
+            }
+        }
+    )
 
 
 def render_metric_card(
@@ -767,14 +748,11 @@ def render_kpi_row(data: pd.DataFrame) -> None:
     ]
     columns = st.columns(len(metrics), gap="small")
     for column, (label, value, decimals, caption) in zip(columns, metrics):
-        if value >= 1_000_000_000:
-            display = f"{value / 1_000_000_000:.2f}B"
-        elif value >= 1_000_000:
-            display = f"{value / 1_000_000:.2f}M"
-        elif value >= 1_000:
-            display = f"{value / 1_000:.2f}K"
-        else:
-            display = format_number(value, decimals)
+        display = (
+            format_number(value, 0)
+            if label == "Salary records"
+            else format_inr_value(value, max(decimals, 2))
+        )
         with column:
             st.metric(label, display, help=caption)
 
@@ -787,7 +765,7 @@ def finish_figure(fig: go.Figure, title: str, height: int = 370) -> go.Figure:
             "text": title,
             "x": 0,
             "xanchor": "left",
-            "font": {"family": "Inter, Arial, sans-serif", "color": INK, "size": 16},
+            "font": {"family": "Inter, Arial, sans-serif", "color": NAVY, "size": 16},
         },
         paper_bgcolor=WHITE,
         plot_bgcolor=WHITE,
@@ -806,21 +784,22 @@ def salary_distribution_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
             nbinsx=34,
             marker={"color": ACCENT, "line": {"color": WHITE, "width": 0.5}},
             opacity=0.9,
-            hovertemplate="Base salary: %{x:,.0f}<br>Records: %{y:,}<extra></extra>",
+            hovertemplate="Base salary: ₹%{x:,.2f}<br>Salary records: %{y:,}<extra></extra>",
         )
     )
     fig.update_layout(
-        xaxis_title="Base salary",
+        xaxis_title="Base salary (INR)",
         yaxis_title="Salary records",
         bargap=0.08,
         showlegend=False,
     )
+    apply_inr_ticks(fig, "xaxis", data[BASE_SALARY])
     q1 = float(data[BASE_SALARY].quantile(0.25))
     median = float(data[BASE_SALARY].median())
     q3 = float(data[BASE_SALARY].quantile(0.75))
     takeaway = (
-        f"The median base salary is {format_number(median, 2)}; the middle half "
-        f"runs from {format_number(q1, 2)} to {format_number(q3, 2)}."
+        f"The median base salary is {format_inr_value(median)}; the middle half "
+        f"runs from {format_inr_value(q1)} to {format_inr_value(q3)}."
     )
     return finish_figure(fig, "Base salary distribution"), takeaway
 
@@ -841,15 +820,16 @@ def pay_component_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
             x=totals["Component"],
             y=totals["Total"],
             marker={"color": colors, "cornerradius": 7},
-            hovertemplate="%{x}<br>Total: %{y:,.0f}<extra></extra>",
+            customdata=[[format_inr_value(value)] for value in totals["Total"]],
+            hovertemplate="%{x}<br>Total: %{customdata[0]}<extra></extra>",
         )
     )
     fig.update_layout(
         xaxis_title=None,
-        yaxis_title="Sum across selected records",
-        yaxis_tickformat=",",
+        yaxis_title="Total pay (INR)",
         showlegend=False,
     )
+    apply_inr_ticks(fig, "yaxis", totals["Total"], include_zero=True)
     grand_total = float(totals["Total"].sum())
     base_total = float(data[BASE_SALARY].sum())
     share = 100 * base_total / grand_total if grand_total else 0.0
@@ -857,7 +837,7 @@ def pay_component_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
         f"Base salary makes up {share:.1f}% of the sum of recorded pay components "
         "in this selection."
     )
-    return finish_figure(fig, "Recorded pay totals by component"), takeaway
+    return finish_figure(fig, "Total pay by component"), takeaway
 
 
 def department_salary_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
@@ -876,7 +856,10 @@ def department_salary_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
         ACCENT if str(name) in high_names else PALE
         for name in selected["Department_Name"]
     ]
-    customdata = selected[["records"]].to_numpy()
+    customdata = [
+        [int(records), format_inr_value(average)]
+        for records, average in zip(selected["records"], selected["average"])
+    ]
     fig = go.Figure(
         go.Bar(
             x=selected["average"],
@@ -885,29 +868,30 @@ def department_salary_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
             marker={"color": colors, "cornerradius": 6},
             customdata=customdata,
             hovertemplate=(
-                "<b>%{y}</b><br>Average base salary: %{x:,.2f}"
+                "<b>%{y}</b><br>Average base salary: %{customdata[1]}"
                 "<br>Records: %{customdata[0]:,}<extra></extra>"
             ),
         )
     )
     fig.update_layout(
-        xaxis_title="Average base salary",
+        xaxis_title="Average base salary (INR)",
         yaxis_title=None,
-        xaxis_tickformat=",",
         showlegend=False,
-        margin={"l": 16, "r": 18, "t": 50, "b": 18},
+        margin={"l": 190, "r": 24, "t": 54, "b": 38},
+        yaxis={"automargin": True, "tickfont": {"size": 10}},
     )
+    apply_inr_ticks(fig, "xaxis", selected["average"])
     highest = grouped.loc[grouped["average"].idxmax()]
     lowest = grouped.loc[grouped["average"].idxmin()]
     takeaway = (
         f"{highest['Department_Name']} has the highest average base salary "
-        f"({format_number(float(highest['average']), 2)} across "
+        f"({format_inr_value(float(highest['average']))} across "
         f"{int(highest['records']):,} records); {lowest['Department_Name']} "
-        f"has the lowest ({format_number(float(lowest['average']), 2)} across "
+        f"has the lowest ({format_inr_value(float(lowest['average']))} across "
         f"{int(lowest['records']):,} records)."
     )
     return finish_figure(
-        fig, "Highest and lowest average base salary by department", height=440
+        fig, "Average base salary by department", height=440
     ), takeaway
 
 
@@ -933,6 +917,8 @@ def department_count_chart(data: pd.DataFrame) -> go.Figure:
         xaxis_title="Salary records",
         yaxis_title=None,
         showlegend=False,
+        margin={"l": 190, "r": 24, "t": 54, "b": 38},
+        yaxis={"automargin": True, "tickfont": {"size": 10}},
     )
     return finish_figure(fig, "Departments by record count", height=400)
 
@@ -951,21 +937,22 @@ def gender_salary_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
             go.Box(
                 y=values,
                 name=gender,
+                customdata=[format_inr_value(float(value)) for value in values],
                 marker={"color": color_map[gender], "size": 4, "opacity": 0.55},
                 line={"color": color_map[gender], "width": 1.5},
                 boxpoints="outliers",
                 hovertemplate=(
                     f"Group {html.escape(gender)}<br>Base salary: "
-                    "%{y:,.2f}<extra></extra>"
+                    "%{customdata}<extra></extra>"
                 ),
             )
         )
     fig.update_layout(
         xaxis_title="Gender",
-        yaxis_title="Base salary",
-        yaxis_tickformat=",",
+        yaxis_title="Base salary (INR)",
         showlegend=False,
     )
+    apply_inr_ticks(fig, "yaxis", data[BASE_SALARY])
 
     medians = data.groupby("Gender")[BASE_SALARY].agg(["median", "size"])
     if len(medians) >= 2:
@@ -973,7 +960,7 @@ def gender_salary_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
         lowest = medians["median"].idxmin()
         gap = float(medians.loc[highest, "median"] - medians.loc[lowest, "median"])
         takeaway = (
-            f"Median base salary is {format_number(gap, 2)} higher in group "
+            f"Median base salary is {format_inr_value(gap)} higher in group "
             f"{highest} than group {lowest} in this selection. This is a descriptive "
             "comparison of the available records."
         )
@@ -983,7 +970,7 @@ def gender_salary_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
             f"The current selection contains only group {group}, so the chart shows "
             "its base salary distribution without a group comparison."
         )
-    return finish_figure(fig, "Base salary distribution by gender"), takeaway
+    return finish_figure(fig, "Base salary by gender"), takeaway
 
 
 def overtime_relationship_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
@@ -993,9 +980,20 @@ def overtime_relationship_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
         for column in ["Department_Name", "Division", "Gender", "Grade"]
         if column in data.columns
     ]
-    customdata = data[hover_columns].astype(str).to_numpy() if hover_columns else None
+    categories = (
+        data[hover_columns].astype(str).to_numpy()
+        if hover_columns
+        else np.empty((len(data), 0), dtype=str)
+    )
+    customdata = np.column_stack(
+        [
+            [format_inr_value(float(value)) for value in data[BASE_SALARY]],
+            [format_inr_value(float(value)) for value in data["Overtime_Pay"]],
+            categories,
+        ]
+    )
     hover_lines = "".join(
-        f"<br>{html.escape(column.replace('_', ' '))}: %{{customdata[{index}]}}"
+        f"<br>{html.escape(column.replace('_', ' '))}: %{{customdata[{index + 2}]}}"
         for index, column in enumerate(hover_columns)
     )
     fig = go.Figure(
@@ -1005,20 +1003,20 @@ def overtime_relationship_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
             mode="markers",
             name="Salary records",
             customdata=customdata,
-            marker={"color": ACCENT, "size": 7, "opacity": 0.42},
+            marker={"color": ACCENT, "size": 5, "opacity": 0.28},
             hovertemplate=(
-                "Base salary: %{x:,.2f}<br>Overtime pay: %{y:,.2f}"
+                "Base salary: %{customdata[0]}<br>Overtime pay: %{customdata[1]}"
                 f"{hover_lines}<extra></extra>"
             ),
         )
     )
     fig.update_layout(
-        xaxis_title="Base salary",
-        yaxis_title="Overtime pay",
-        xaxis_tickformat=",",
-        yaxis_tickformat=",",
+        xaxis_title="Base salary (INR)",
+        yaxis_title="Overtime pay (INR)",
         showlegend=False,
     )
+    apply_inr_ticks(fig, "xaxis", data[BASE_SALARY])
+    apply_inr_ticks(fig, "yaxis", data["Overtime_Pay"], include_zero=True)
     correlation = data[[BASE_SALARY, "Overtime_Pay"]].corr().iloc[0, 1]
     if pd.isna(correlation):
         takeaway = "A correlation cannot be calculated because one pay field has no variation."
@@ -1052,28 +1050,31 @@ def grade_salary_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
             y=selected["Grade"].astype(str),
             orientation="h",
             marker={"color": colors, "cornerradius": 6},
-            customdata=selected[["records"]].to_numpy(),
+            customdata=[
+                [int(records), format_inr_value(median)]
+                for records, median in zip(selected["records"], selected["median"])
+            ],
             hovertemplate=(
-                "<b>%{y}</b><br>Median base salary: %{x:,.2f}"
+                "<b>%{y}</b><br>Median base salary: %{customdata[1]}"
                 "<br>Records: %{customdata[0]:,}<extra></extra>"
             ),
         )
     )
     fig.update_layout(
-        xaxis_title="Median base salary",
+        xaxis_title="Median base salary (INR)",
         yaxis_title=None,
-        xaxis_tickformat=",",
         showlegend=False,
     )
+    apply_inr_ticks(fig, "xaxis", selected["median"])
     highest = grouped.loc[grouped["median"].idxmax()]
     lowest = grouped.loc[grouped["median"].idxmin()]
     takeaway = (
         f"Grade {highest['Grade']} has the highest median base salary "
-        f"({format_number(float(highest['median']), 2)}); grade {lowest['Grade']} "
-        f"has the lowest ({format_number(float(lowest['median']), 2)})."
+        f"({format_inr_value(float(highest['median']))}); grade {lowest['Grade']} "
+        f"has the lowest ({format_inr_value(float(lowest['median']))})."
     )
     return finish_figure(
-        fig, "Highest and lowest median base salary by grade", height=420
+        fig, "Median base salary by grade", height=420
     ), takeaway
 
 
@@ -1184,8 +1185,8 @@ def render_key_insights(audit: dict[str, Any]) -> None:
             After de-duplication, {audit['rows_after_deduplication']:,} rows remain.
             It fills categorical gaps with the mode and numeric gaps with the median, then
             trims {audit['trimmed_rows']:,} rows outside the 1st and 99th percentile bounds
-            ({format_number(audit['lower_salary_bound'], 2)} to
-            {format_number(audit['upper_salary_bound'], 2)}). The resulting cleaned sample
+            ({format_inr_value(audit['lower_salary_bound'])} to
+            {format_inr_value(audit['upper_salary_bound'])}). The resulting cleaned sample
             contains {audit['clean_rows']:,} rows. The notebook uses
             {html.escape(audit['target_column'])} as its target.
             {html.escape(audit['sampling_note'])}
@@ -1198,15 +1199,15 @@ def render_key_insights(audit: dict[str, Any]) -> None:
     st.markdown("#### Linear regression holdout results")
     metric_columns = st.columns(3, gap="small")
     metric_rows = [
-        ("Mean absolute error", NOTEBOOK_METRICS["MAE"]),
-        ("Root mean squared error", NOTEBOOK_METRICS["RMSE"]),
+        ("Mean absolute error (INR)", NOTEBOOK_METRICS["MAE"]),
+        ("Root mean squared error (INR)", NOTEBOOK_METRICS["RMSE"]),
         ("R²", NOTEBOOK_METRICS["R2"]),
     ]
     for column, (label, value) in zip(metric_columns, metric_rows):
         if label == "R²":
             display_value = f"{value:.4f} ({value:.2%})"
         else:
-            display_value = format_number(value, 2)
+            display_value = format_inr_value(value)
         with column:
             st.markdown(
                 f'<div class="result-card"><span>{html.escape(label)}</span>'
@@ -1255,7 +1256,7 @@ def main() -> None:
         page_title="Employee Salary Insights",
         page_icon="📊",
         layout="wide",
-        initial_sidebar_state="expanded",
+        initial_sidebar_state="collapsed",
     )
     configure_plotly_template()
     inject_styles()
@@ -1292,42 +1293,33 @@ def main() -> None:
         help="Downloads the notebook-cleaned rows that match the current filters.",
     )
 
-    if filtered.empty:
-        render_empty_state()
-    else:
+    if not filtered.empty:
         render_kpi_row(filtered)
 
-    active_view = st.pills(
-        "",
-        options=["Overview", "Compensation", "Departments", "Salary profile", "Key insights"],
-        format_func=lambda label: {
-            "Overview": "Overview",
-            "Compensation": "Compensation",
-            "Departments": "Departments",
-            "Salary profile": "Profile",
-            "Key insights": "Insights",
-        }[label],
-        default="Overview",
-        selection_mode="single",
-        key="dashboard_view",
-        label_visibility="collapsed",
-        width="stretch",
-        wrap=False,
+    overview_tab, salary_analysis_tab, departments_tab, insights_tab = st.tabs(
+        ["Overview", "Salary Analysis", "Departments", "Insights"]
     )
-    if active_view == "Overview":
-        if not filtered.empty:
+    with overview_tab:
+        if filtered.empty:
+            render_empty_state()
+        else:
             render_overview(filtered)
-    elif active_view == "Compensation":
-        if not filtered.empty:
+    with salary_analysis_tab:
+        if filtered.empty:
+            render_empty_state()
+        else:
             render_compensation(filtered)
-    elif active_view == "Departments":
-        if not filtered.empty:
-            render_departments(filtered)
-    elif active_view == "Salary profile":
-        if not filtered.empty:
             render_salary_profile(filtered)
-    elif active_view == "Key insights":
-        render_key_insights(audit)
+    with departments_tab:
+        if filtered.empty:
+            render_empty_state()
+        else:
+            render_departments(filtered)
+    with insights_tab:
+        if filtered.empty:
+            render_empty_state()
+        else:
+            render_key_insights(audit)
 
 
 if __name__ == "__main__":
