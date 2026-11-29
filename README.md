@@ -1,8 +1,8 @@
 # Employee Salary Insights
 
 A Streamlit dashboard for the salary records analyzed in Employee_Salary_Data_Analysis.ipynb.
-It uses the notebook's sampling, duplicate removal, missing-value imputation and 1st-to-99th
-percentile salary trim. Filters apply to the dashboard metrics, charts and CSV download.
+It follows the notebook's sampling, duplicate removal, missing-value imputation and 1st/99th
+percentile trimming of Base_Salary. Filters apply to dashboard metrics, charts and CSV download.
 
 The source contains no date, location or employee ID fields, so the dashboard focuses on pay
 components and organizational groups. The notebook's saved linear-regression metrics are shown

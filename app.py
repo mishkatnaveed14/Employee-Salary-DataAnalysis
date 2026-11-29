@@ -223,6 +223,9 @@ def inject_styles() -> None:
             font-size: 1.2rem;
             font-weight: 700;
         }
+        [data-testid="stIFrame"] > iframe {
+            border: 0 !important;
+        }
         #MainMenu, footer {
             visibility: hidden;
         }
@@ -235,6 +238,33 @@ def inject_styles() -> None:
                 animation-duration: 0.01ms !important;
                 transition-duration: 0.01ms !important;
                 scroll-behavior: auto !important;
+            }
+        }
+        @media (max-width: 760px) {
+            .block-container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            [data-testid="stHorizontalBlock"] {
+                flex-wrap: wrap;
+            }
+            [data-testid="stHorizontalBlock"] > [data-testid="column"] {
+                min-width: 100% !important;
+            }
+            [data-testid="stTabs"] [data-baseweb="tab-list"] {
+                gap: 0.15rem;
+                overflow-x: auto;
+                scrollbar-width: thin;
+            }
+            [data-testid="stTabs"] button[role="tab"] {
+                padding: 0.5rem 0.6rem;
+                font-size: 0.78rem;
+                white-space: nowrap;
+            }
+            .takeaway {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.25rem;
             }
         }
         </style>
@@ -331,7 +361,10 @@ def get_filter_options(data: pd.DataFrame) -> dict[str, list[str]]:
 def sidebar_filters(data: pd.DataFrame) -> dict[str, Any]:
     """Render filters supported by the source data."""
     st.sidebar.title("Filters")
-    st.sidebar.caption("Selections update every chart, metric and CSV export.")
+    st.sidebar.caption(
+        "Selections update dashboard metrics, charts and CSV export. "
+        "Saved notebook model scores stay fixed."
+    )
     options = get_filter_options(data)
     selections: dict[str, Any] = {}
 
@@ -415,7 +448,7 @@ def render_metric_card(
       * { box-sizing: border-box; }
       body { margin: 0; background: transparent; font-family: Inter, Arial, sans-serif; }
       .metric-card {
-        height: 112px; padding: 16px 17px 13px; border-radius: 15px;
+        height: 112px; padding: 16px 13px 13px; border-radius: 15px;
         border: 1px solid #E3EAF0; background: #FFFFFF;
         box-shadow: 0 5px 18px rgba(23, 50, 77, 0.055);
         animation: cardEnter 480ms cubic-bezier(.2,.75,.25,1) both;
@@ -427,9 +460,9 @@ def render_metric_card(
         box-shadow: 0 10px 24px rgba(23, 50, 77, 0.10);
         border-color: #C6D8E1;
       }
-      .metric-label { color: #64748B; font-size: 11px; font-weight: 600; letter-spacing: .055em; text-transform: uppercase; }
-      .metric-value { color: #17324D; font-size: clamp(20px, 2vw, 25px); line-height: 1.3; font-weight: 700; margin-top: 10px; white-space: nowrap; }
-      .metric-caption { color: #8290A0; font-size: 11px; line-height: 1.25; margin-top: 3px; }
+      .metric-label { min-height: 14px; color: #64748B; font-size: 10px; font-weight: 600; letter-spacing: .045em; text-transform: uppercase; }
+      .metric-value { color: #17324D; font-size: clamp(17px, 2vw, 24px); line-height: 1.3; font-weight: 700; margin-top: 8px; white-space: nowrap; }
+      .metric-caption { color: #8290A0; font-size: 10px; line-height: 1.2; margin-top: 3px; }
       @keyframes cardEnter {
         from { opacity: 0; transform: translateY(9px); }
         to { opacity: 1; transform: translateY(0); }
@@ -437,10 +470,16 @@ def render_metric_card(
       @media (prefers-reduced-motion: reduce) {
         .metric-card { animation: none; transition: none; }
       }
+      @media (max-width: 180px) {
+        .metric-card { padding: 13px 8px 10px; }
+        .metric-label { font-size: 8px; letter-spacing: .025em; }
+        .metric-value { font-size: 14px; margin-top: 6px; }
+        .metric-caption { font-size: 9px; }
+      }
     </style>
     <div class="metric-card" aria-label="{{LABEL}}: {{DISPLAY}}">
       <div class="metric-label">{{LABEL}}</div>
-      <div class="metric-value" data-value="{{VALUE}}" data-decimals="{{DECIMALS}}">{{DISPLAY}}</div>
+      <div class="metric-value" title="{{DISPLAY}}" data-value="{{VALUE}}" data-decimals="{{DECIMALS}}">{{DISPLAY}}</div>
       <div class="metric-caption">{{CAPTION}}</div>
     </div>
     <script>
@@ -450,7 +489,11 @@ def render_metric_card(
         const decimals = Number(valueNode.dataset.decimals);
         const startTime = performance.now();
         const duration = 720;
-        const numberFormat = new Intl.NumberFormat("en-US", {
+        const compact = window.innerWidth < 180;
+        const numberFormat = new Intl.NumberFormat("en-US", compact ? {
+          notation: "compact",
+          maximumFractionDigits: 1
+        } : {
           minimumFractionDigits: decimals,
           maximumFractionDigits: decimals
         });
@@ -482,9 +525,9 @@ def render_kpi_row(data: pd.DataFrame) -> None:
     median_base = float(data[BASE_SALARY].median())
     metrics = [
         ("Salary records", float(len(data)), 0, "Rows after notebook cleaning"),
-        ("Base salary total", base_total, 0, "Sum of Base_Salary"),
-        ("Mean base salary", average_base, 2, "Average of Base_Salary"),
-        ("Median base salary", median_base, 2, "Middle Base_Salary value"),
+        ("Total base salary", base_total, 0, "Sum of base salary values"),
+        ("Mean base salary", average_base, 2, "Average base salary"),
+        ("Median base salary", median_base, 2, "Median base salary"),
     ]
     if "Overtime_Pay" in data.columns:
         metrics.append(
@@ -492,7 +535,7 @@ def render_kpi_row(data: pd.DataFrame) -> None:
                 "Mean overtime pay",
                 float(data["Overtime_Pay"].mean()),
                 2,
-                "Average of Overtime_Pay",
+                "Average overtime pay",
             )
         )
     columns = st.columns(len(metrics), gap="small")
@@ -571,7 +614,7 @@ def pay_component_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
         f"Base salary makes up {share:.1f}% of the sum of recorded pay components "
         "in this selection."
     )
-    return finish_figure(fig, "Total by recorded pay component"), takeaway
+    return finish_figure(fig, "Recorded pay totals by component"), takeaway
 
 
 def department_salary_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
@@ -620,7 +663,9 @@ def department_salary_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
         f"has the lowest ({format_number(float(lowest['average']), 2)} across "
         f"{int(lowest['records']):,} records)."
     )
-    return finish_figure(fig, "Departments at the salary range extremes", height=440), takeaway
+    return finish_figure(
+        fig, "Highest and lowest average base salary by department", height=440
+    ), takeaway
 
 
 def department_count_chart(data: pd.DataFrame) -> go.Figure:
@@ -784,7 +829,9 @@ def grade_salary_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
         f"({format_number(float(highest['median']), 2)}); grade {lowest['Grade']} "
         f"has the lowest ({format_number(float(lowest['median']), 2)})."
     )
-    return finish_figure(fig, "Grades at the median salary extremes", height=420), takeaway
+    return finish_figure(
+        fig, "Highest and lowest median base salary by grade", height=420
+    ), takeaway
 
 
 def show_chart(fig: go.Figure, key: str) -> None:
@@ -852,8 +899,8 @@ def render_departments(data: pd.DataFrame) -> None:
     show_chart(department_count_chart(data), "department_record_counts")
 
 
-def render_workforce_profile(data: pd.DataFrame) -> None:
-    st.subheader("Workforce profile")
+def render_salary_profile(data: pd.DataFrame) -> None:
+    st.subheader("Salary profile")
     st.caption(
         "The file contains salary records but no employee identifier, so counts are "
         "record counts rather than verified unique people."
@@ -873,10 +920,14 @@ def render_key_insights(audit: dict[str, Any]) -> None:
     """Present the notebook's recorded findings and note its scope."""
     st.subheader("Key insights from the notebook")
     missing_text = ", ".join(
-        f"{count:,} in {column}" for column, count in audit["missing_values"].items()
+        f"{count:,} missing values in {column}"
+        for column, count in audit["missing_values"].items()
     )
-    if not missing_text:
-        missing_text = "No missing values were recorded."
+    missing_sentence = (
+        f"It also recorded {missing_text}."
+        if missing_text
+        else "No missing values were recorded."
+    )
 
     st.markdown(
         f"""
@@ -884,7 +935,8 @@ def render_key_insights(audit: dict[str, Any]) -> None:
           <div class="insight-label">Data quality and cleaning</div>
           <div class="insight-copy">
             The source contains {audit['raw_rows']:,} rows and {audit['raw_columns']} columns.
-            The notebook found {audit['duplicates']:,} duplicate rows and {html.escape(missing_text)}.
+            The notebook found {audit['duplicates']:,} duplicate rows.
+            {html.escape(missing_sentence)}
             After de-duplication, {audit['rows_after_deduplication']:,} rows remain.
             It fills categorical gaps with the mode and numeric gaps with the median, then
             trims {audit['trimmed_rows']:,} rows outside the 1st and 99th percentile bounds
@@ -951,10 +1003,7 @@ def render_key_insights(audit: dict[str, Any]) -> None:
 
 
 def render_empty_state() -> None:
-    st.info(
-        "No salary records match these filters. Widen the salary range or select more "
-        "departments, divisions, genders or grades."
-    )
+    st.info("No salary records match these filters. Adjust the selections in the sidebar.")
 
 
 def main() -> None:
@@ -1002,28 +1051,20 @@ def main() -> None:
         render_kpi_row(filtered)
 
     overview_tab, compensation_tab, departments_tab, profile_tab, insights_tab = st.tabs(
-        ["Overview", "Compensation", "Departments", "Workforce profile", "Key insights"]
+        ["Overview", "Compensation", "Departments", "Salary profile", "Key insights"]
     )
     with overview_tab:
-        if filtered.empty:
-            render_empty_state()
-        else:
+        if not filtered.empty:
             render_overview(filtered)
     with compensation_tab:
-        if filtered.empty:
-            render_empty_state()
-        else:
+        if not filtered.empty:
             render_compensation(filtered)
     with departments_tab:
-        if filtered.empty:
-            render_empty_state()
-        else:
+        if not filtered.empty:
             render_departments(filtered)
     with profile_tab:
-        if filtered.empty:
-            render_empty_state()
-        else:
-            render_workforce_profile(filtered)
+        if not filtered.empty:
+            render_salary_profile(filtered)
     with insights_tab:
         render_key_insights(audit)
 
