@@ -413,6 +413,12 @@ def inject_styles() -> None:
                 padding-left: 1rem;
                 padding-right: 1rem;
             }
+            [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) {
+                flex-wrap: wrap;
+            }
+            [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > [data-testid="column"] {
+                min-width: calc(50% - 0.5rem) !important;
+            }
             [data-testid="stHorizontalBlock"]:has([data-testid="stPlotlyChart"]) {
                 flex-wrap: wrap;
             }
