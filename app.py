@@ -55,7 +55,7 @@ def configure_plotly_template() -> None:
             colorway=[ACCENT, NAVY, ACCENT_LIGHT, SLATE],
             paper_bgcolor=SURFACE,
             plot_bgcolor=SURFACE,
-            margin={"l": 82, "r": 24, "t": 54, "b": 48},
+            margin={"l": 94, "r": 40, "t": 66, "b": 60},
             xaxis={
                 "showgrid": False,
                 "zeroline": False,
@@ -355,6 +355,9 @@ def inject_styles() -> None:
             background: #FFFFFF !important;
             box-shadow: 0 5px 18px rgba(23, 50, 77, 0.045);
             padding: 0.25rem;
+        }
+        [data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stPlotlyChart"]) {
+            padding: 0.75rem !important;
         }
         [data-testid="stPlotlyChart"],
         [data-testid="stPlotlyChart"] > div {
@@ -900,7 +903,7 @@ def pay_component_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
         yaxis_title="Total pay (INR)",
         xaxis={"tickangle": 0, "tickfont": {"size": 10}, "automargin": True},
         showlegend=False,
-        margin={"l": 82, "r": 30, "t": 54, "b": 68},
+        margin={"l": 94, "r": 40, "t": 66, "b": 78},
     )
     apply_inr_ticks(fig, "yaxis", totals["Total"], include_zero=True)
     grand_total = float(totals["Total"].sum())
@@ -950,7 +953,7 @@ def department_salary_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
         xaxis_title="Average base salary (INR)",
         yaxis_title=None,
         showlegend=False,
-        margin={"l": 190, "r": 24, "t": 54, "b": 38},
+        margin={"l": 200, "r": 40, "t": 66, "b": 50},
         yaxis={"automargin": True, "tickfont": {"size": 10}},
     )
     apply_inr_ticks(fig, "xaxis", selected["average"])
@@ -990,7 +993,7 @@ def department_count_chart(data: pd.DataFrame) -> go.Figure:
         xaxis_title="Salary records",
         yaxis_title=None,
         showlegend=False,
-        margin={"l": 190, "r": 24, "t": 54, "b": 38},
+        margin={"l": 200, "r": 40, "t": 66, "b": 50},
         yaxis={"automargin": True, "tickfont": {"size": 10}},
     )
     return finish_figure(fig, "Departments by record count", height=400)
