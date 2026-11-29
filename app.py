@@ -834,7 +834,9 @@ def pay_component_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
     fig.update_layout(
         xaxis_title=None,
         yaxis_title="Total pay (INR)",
+        xaxis={"tickangle": 0, "tickfont": {"size": 10}, "automargin": True},
         showlegend=False,
+        margin={"l": 82, "r": 30, "t": 54, "b": 68},
     )
     apply_inr_ticks(fig, "yaxis", totals["Total"], include_zero=True)
     grand_total = float(totals["Total"].sum())
