@@ -62,6 +62,8 @@ def configure_plotly_template() -> None:
                 "showline": False,
                 "ticks": "outside",
                 "tickcolor": GRID,
+                "tickfont": {"color": SLATE, "size": 11},
+                "title": {"font": {"color": NAVY, "size": 11}},
             },
             yaxis={
                 "showgrid": False,
@@ -69,6 +71,8 @@ def configure_plotly_template() -> None:
                 "showline": False,
                 "ticks": "outside",
                 "tickcolor": GRID,
+                "tickfont": {"color": SLATE, "size": 11},
+                "title": {"font": {"color": NAVY, "size": 11}},
             },
             hoverlabel={
                 "bgcolor": WHITE,
