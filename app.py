@@ -108,6 +108,9 @@ def inject_styles() -> None:
         [data-testid="stHeader"] {
             background: rgba(246, 248, 250, 0.92);
         }
+        [data-testid="stAppDeployButton"] {
+            display: none !important;
+        }
         [data-testid="stSidebar"] {
             background: #FFFFFF;
             border-right: 1px solid #E5EBF0;
@@ -201,34 +204,69 @@ def inject_styles() -> None:
             color: #64748B;
         }
         .dashboard-hero {
-            padding: 1.35rem 1.5rem;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: 1.65rem 1.8rem;
             margin-bottom: 1.15rem;
-            border: 1px solid #DEE8EE;
+            border: 1px solid #D8E6EB;
+            border-left: 4px solid #2B8190;
             border-radius: 18px;
             background:
-                radial-gradient(circle at 92% 12%, rgba(116, 174, 182, 0.16), transparent 23rem),
-                linear-gradient(135deg, #FFFFFF 0%, #F8FBFC 100%);
-            box-shadow: 0 8px 28px rgba(23, 50, 77, 0.055);
+                radial-gradient(ellipse at 88% 12%, rgba(116, 174, 182, 0.2), transparent 22rem),
+                linear-gradient(125deg, #FFFFFF 0%, #F3F8FA 100%);
+            box-shadow: 0 10px 30px rgba(23, 50, 77, 0.07);
+        }
+        .dashboard-hero::after {
+            position: absolute;
+            z-index: -1;
+            top: -8rem;
+            right: -5rem;
+            width: 15rem;
+            height: 15rem;
+            border: 1px solid rgba(43, 129, 144, 0.16);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 1.2rem rgba(43, 129, 144, 0.035),
+                0 0 0 2.4rem rgba(43, 129, 144, 0.025);
+            content: "";
+            pointer-events: none;
         }
         .dashboard-eyebrow {
-            margin-bottom: 0.35rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-bottom: 0.75rem;
+            padding: 0.34rem 0.68rem;
+            border: 1px solid #D7E8EC;
+            border-radius: 999px;
+            background: #F0F7F8;
             color: #2B8190;
             font-size: 0.72rem;
             font-weight: 800;
             letter-spacing: 0.12em;
             text-transform: uppercase;
         }
+        .dashboard-eyebrow::before {
+            width: 0.42rem;
+            height: 0.42rem;
+            border-radius: 50%;
+            background: #2B8190;
+            content: "";
+        }
         .dashboard-hero .muted-copy {
             max-width: 760px;
-            margin: 0.45rem 0 0;
+            margin: 0.65rem 0 0;
             color: #526579;
-            font-size: 0.95rem;
-            line-height: 1.55;
+            font-size: 0.98rem;
+            line-height: 1.65;
         }
         .dashboard-hero h1 {
             color: #17324D;
             white-space: normal;
-            font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+            font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+            letter-spacing: -0.035em;
+            line-height: 1.12;
         }
         [data-testid="stTabs"] [role="tablist"] {
             display: flex;
@@ -413,16 +451,19 @@ def inject_styles() -> None:
                 padding-left: 1rem;
                 padding-right: 1rem;
             }
+            .dashboard-hero {
+                padding: 1.35rem 1.25rem;
+            }
             [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) {
                 flex-wrap: wrap;
             }
-            [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > [data-testid="column"] {
+            [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > [data-testid="stColumn"] {
                 min-width: calc(50% - 0.5rem) !important;
             }
             [data-testid="stHorizontalBlock"]:has([data-testid="stPlotlyChart"]) {
                 flex-wrap: wrap;
             }
-            [data-testid="stHorizontalBlock"]:has([data-testid="stPlotlyChart"]) > [data-testid="column"] {
+            [data-testid="stHorizontalBlock"]:has([data-testid="stPlotlyChart"]) > [data-testid="stColumn"] {
                 min-width: 100% !important;
             }
             [data-testid="stTabs"] [role="tab"] {
@@ -1101,7 +1142,7 @@ def show_chart(fig: go.Figure, key: str) -> None:
             width="stretch",
             theme=None,
             key=key,
-            config={"displayModeBar": False, "responsive": True},
+            config={"displayModeBar": False, "responsive": True, "scrollZoom": True},
         )
 
 
