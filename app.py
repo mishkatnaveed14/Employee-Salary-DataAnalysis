@@ -360,7 +360,13 @@ def inject_styles() -> None:
         [data-testid="stPlotlyChart"] > div {
             background: #FFFFFF !important;
         }
+        [data-testid="stElementContainer"]:has([data-testid="stPlotlyChart"]) {
+            overflow-x: auto !important;
+            scrollbar-color: #91AEB6 #EAF1F5;
+            scrollbar-width: thin;
+        }
         [data-testid="stPlotlyChart"] {
+            min-width: 620px;
             animation: fadeSlideUp 420ms ease-out both;
         }
         [data-testid="stDownloadButton"] button {
@@ -1153,7 +1159,7 @@ def show_chart(fig: go.Figure, key: str) -> None:
             width="stretch",
             theme=None,
             key=key,
-            config={"displayModeBar": False, "responsive": True, "scrollZoom": True},
+            config={"displayModeBar": False, "responsive": True, "scrollZoom": False},
         )
 
 
