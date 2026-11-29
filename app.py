@@ -98,7 +98,7 @@ def inject_styles() -> None:
             font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
         [data-testid="stAppViewContainer"] {
-            background: #F6F8FA;
+            background: #EEF3F6;
             color: #1F2937;
         }
         [data-testid="stHeader"] {
@@ -107,14 +107,66 @@ def inject_styles() -> None:
         [data-testid="stSidebar"] {
             background: #FFFFFF;
             border-right: 1px solid #E5EBF0;
+            box-shadow: 6px 0 24px rgba(23, 50, 77, 0.035);
         }
         [data-testid="stSidebar"] h2,
         [data-testid="stSidebar"] h3 {
             color: #17324D;
         }
+        [data-testid="stSidebar"] p,
+        [data-testid="stSidebar"] .stCaption,
+        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+            color: #526579 !important;
+        }
+        [data-testid="stSidebar"] [data-baseweb="tag"] {
+            background: #EDF4F6 !important;
+            color: #17324D !important;
+            border: 1px solid #D7E4E9;
+        }
+        [data-testid="stMultiSelect"] [data-baseweb="tag"],
+        [data-testid="stMultiSelect"] [data-baseweb="tag"] > span,
+        [data-testid="stMultiSelect"] [data-baseweb="tag"] span {
+            background: #EDF4F6 !important;
+            color: #17324D !important;
+            -webkit-text-fill-color: #17324D !important;
+        }
+        [data-testid="stMultiSelect"] [data-baseweb="tag"] {
+            border: 1px solid #CDDDE4 !important;
+            border-radius: 7px !important;
+        }
+        [data-testid="stSidebar"] [data-baseweb="tag"] span,
+        [data-testid="stSidebar"] [data-baseweb="tag"] svg {
+            color: #17324D !important;
+            fill: #17324D !important;
+        }
+        [data-testid="stSidebar"] [data-baseweb="select"] > div {
+            background: #FFFFFF !important;
+            border-color: #C9D7DE !important;
+            color: #17324D !important;
+        }
+        .sidebar-heading {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            color: #17324D;
+            font-size: 1.35rem;
+            font-weight: 750;
+            letter-spacing: -0.02em;
+            margin: 0.15rem 0 0.8rem;
+        }
+        .sidebar-heading span {
+            display: inline-grid;
+            width: 34px;
+            height: 34px;
+            place-items: center;
+            border-radius: 10px;
+            background: #EAF4F5;
+            color: #2B8190;
+            font-size: 1rem;
+        }
         .block-container {
             max-width: 1440px;
-            padding-top: 2.1rem;
+            padding-top: 1.2rem;
             padding-bottom: 3rem;
         }
         h1, h2, h3 {
@@ -123,8 +175,8 @@ def inject_styles() -> None:
         }
         h1 {
             font-weight: 700;
-            font-size: clamp(1.8rem, 3vw, 2.45rem);
-            margin-bottom: 0.25rem;
+            font-size: clamp(1.85rem, 3vw, 2.5rem);
+            margin: 0;
         }
         h2 {
             font-weight: 650;
@@ -134,18 +186,192 @@ def inject_styles() -> None:
         .muted-copy {
             color: #64748B;
         }
+        .dashboard-hero {
+            padding: 1.35rem 1.5rem;
+            margin-bottom: 1.15rem;
+            border: 1px solid #DEE8EE;
+            border-radius: 18px;
+            background:
+                radial-gradient(circle at 92% 12%, rgba(116, 174, 182, 0.16), transparent 23rem),
+                linear-gradient(135deg, #FFFFFF 0%, #F8FBFC 100%);
+            box-shadow: 0 8px 28px rgba(23, 50, 77, 0.055);
+        }
+        .dashboard-eyebrow {
+            margin-bottom: 0.35rem;
+            color: #2B8190;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .dashboard-hero .muted-copy {
+            max-width: 760px;
+            margin: 0.45rem 0 0;
+            color: #526579;
+            font-size: 0.95rem;
+            line-height: 1.55;
+        }
+        .dashboard-hero h1 {
+            color: #17324D;
+            white-space: nowrap;
+            font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+        }
         [data-testid="stTabs"] [data-baseweb="tab-list"] {
-            gap: 0.35rem;
-            border-bottom: 1px solid #E5EBF0;
+            display: grid !important;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0.25rem;
+            border-bottom: 0;
+            padding: 0.35rem;
+            border-radius: 13px;
+            background: #E7EEF2;
+            width: 100%;
+            overflow: hidden;
         }
         [data-testid="stTabs"] button[role="tab"] {
             color: #64748B;
             font-weight: 600;
-            padding: 0.65rem 1rem;
+            min-width: 0;
+            width: 100%;
+            padding: 0.65rem 0.45rem;
+            border-radius: 9px;
+            border: 0;
+            background: transparent;
+            font-size: 0.82rem;
+            text-align: center;
+            white-space: nowrap;
+        }
+        [data-testid="stTabs"] button[role="tab"] p {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
         [data-testid="stTabs"] button[aria-selected="true"] {
             color: #17324D;
-            border-bottom-color: #2B8190;
+            background: #FFFFFF;
+            box-shadow: 0 3px 10px rgba(23, 50, 77, 0.08);
+            border-bottom-color: transparent;
+        }
+        [data-testid="stMetric"] {
+            min-height: 112px;
+            padding: 16px 16px 14px;
+            border: 1px solid #DEE7EC;
+            border-radius: 14px;
+            background: #FFFFFF;
+            box-shadow: 0 5px 18px rgba(23, 50, 77, 0.055);
+        }
+        [data-testid="stMetricLabel"] p {
+            color: #64748B;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.045em;
+            text-transform: uppercase;
+            line-height: 1.25;
+            min-height: 34px;
+            white-space: normal;
+        }
+        [data-testid="stMetricValue"] {
+            color: #17324D;
+            font-size: clamp(1.35rem, 2vw, 1.75rem);
+            font-weight: 750;
+        }
+        [data-testid="stVerticalBlockBorderWrapper"] {
+            border: 1px solid #DEE7EC !important;
+            border-radius: 14px !important;
+            background: #FFFFFF !important;
+            box-shadow: 0 5px 18px rgba(23, 50, 77, 0.045);
+            padding: 0.25rem;
+        }
+        [data-testid="stPills"] {
+            width: 100%;
+            margin: 0.15rem 0 0.65rem;
+            padding: 0.35rem;
+            border-radius: 13px;
+            background: #E7EEF2;
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            gap: 0.25rem;
+        }
+        [data-testid="stPills"] [role="radio"] {
+            flex: 1 1 0;
+            width: 100% !important;
+            justify-content: center;
+            min-width: 0 !important;
+            border: 0 !important;
+            border-radius: 9px !important;
+            color: #64748B !important;
+            background: transparent !important;
+            font-size: 0.72rem;
+            font-weight: 650;
+            padding: 0.58rem 0.25rem !important;
+            box-shadow: none !important;
+            transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+        }
+        [data-testid="stPills"] [role="radio"][aria-checked="true"] {
+            color: #17324D !important;
+            background: #FFFFFF !important;
+            box-shadow: 0 3px 10px rgba(23, 50, 77, 0.08);
+            outline: none !important;
+        }
+        [data-testid="stPills"] [role="radio"]:hover {
+            color: #17324D !important;
+            background: #F8FBFC !important;
+            border: 0 !important;
+            box-shadow: 0 2px 8px rgba(23, 50, 77, 0.06) !important;
+        }
+        [data-testid="stPills"] [role="radio"][aria-checked="true"]:hover {
+            color: #17324D !important;
+            background: #FFFFFF !important;
+        }
+        [data-testid="stPills"] [role="radio"]:focus,
+        [data-testid="stPills"] [role="radio"]:focus-visible {
+            outline: none !important;
+            box-shadow: 0 0 0 2px #D6E5EA !important;
+        }
+        [data-testid="stPills"] [role="radio"] p {
+            margin: 0 !important;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        [data-testid="stPills"] [role="radiogroup"] {
+            display: grid !important;
+            grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            flex-wrap: nowrap !important;
+            gap: 0.2rem !important;
+            overflow: hidden !important;
+        }
+        [data-testid="stPills"] [role="radio"],
+        [data-testid="stPills"] [role="radio"] * {
+            color: #526579 !important;
+            -webkit-text-fill-color: #526579 !important;
+            border: 0 !important;
+            outline: none !important;
+        }
+        [data-testid="stPills"] [role="radio"][aria-checked="true"],
+        [data-testid="stPills"] [role="radio"][aria-checked="true"] * {
+            color: #17324D !important;
+            -webkit-text-fill-color: #17324D !important;
+            background: transparent !important;
+        }
+        [data-testid="stPills"] [role="radio"][aria-checked="true"] {
+            background: #FFFFFF !important;
+            box-shadow: 0 3px 10px rgba(23, 50, 77, 0.08) !important;
+            border-radius: 9px !important;
+            border: 0 !important;
+        }
+        [data-testid="stPills"] [role="radio"][aria-checked="true"]:focus,
+        [data-testid="stPills"] [role="radio"][aria-checked="true"]:focus-visible,
+        [data-testid="stPills"] [role="radio"]:focus,
+        [data-testid="stPills"] [role="radio"]:focus-visible {
+            border: 0 !important;
+            outline: none !important;
+            box-shadow: 0 3px 10px rgba(23, 50, 77, 0.08) !important;
+        }
+        [data-testid="stPlotlyChart"],
+        [data-testid="stPlotlyChart"] > div {
+            background: #FFFFFF !important;
         }
         [data-testid="stPlotlyChart"] {
             animation: fadeSlideUp 420ms ease-out both;
@@ -245,6 +471,9 @@ def inject_styles() -> None:
                 padding-left: 1rem;
                 padding-right: 1rem;
             }
+            .dashboard-hero h1 {
+                white-space: normal;
+            }
             [data-testid="stHorizontalBlock"] {
                 flex-wrap: wrap;
             }
@@ -252,11 +481,15 @@ def inject_styles() -> None:
                 min-width: 100% !important;
             }
             [data-testid="stTabs"] [data-baseweb="tab-list"] {
+                display: flex !important;
                 gap: 0.15rem;
                 overflow-x: auto;
                 scrollbar-width: thin;
             }
             [data-testid="stTabs"] button[role="tab"] {
+                flex: 0 0 auto;
+                width: auto;
+                min-width: 105px;
                 padding: 0.5rem 0.6rem;
                 font-size: 0.78rem;
                 white-space: nowrap;
@@ -360,7 +593,10 @@ def get_filter_options(data: pd.DataFrame) -> dict[str, list[str]]:
 
 def sidebar_filters(data: pd.DataFrame) -> dict[str, Any]:
     """Render filters supported by the source data."""
-    st.sidebar.title("Filters")
+    st.sidebar.markdown(
+        '<div class="sidebar-heading"><span aria-hidden="true">▦</span> Filters</div>',
+        unsafe_allow_html=True,
+    )
     st.sidebar.caption(
         "Selections update dashboard metrics, charts and CSV export. "
         "Saved notebook model scores stay fixed."
@@ -379,7 +615,7 @@ def sidebar_filters(data: pd.DataFrame) -> dict[str, Any]:
         selections[column] = st.sidebar.multiselect(
             labels.get(column, column.replace("_", " ")),
             options=choices,
-            default=choices,
+            default=[],
             key=f"filter_{column}",
             help=f"Choose one or more {labels.get(column, column.lower())} values.",
         )
@@ -414,7 +650,7 @@ def apply_filters(data: pd.DataFrame, selections: dict[str, Any]) -> pd.DataFram
     filtered = data
     for column in CATEGORY_COLUMNS:
         selected_values = selections.get(column)
-        if column in filtered.columns and selected_values is not None:
+        if column in filtered.columns and selected_values:
             filtered = filtered[filtered[column].astype(str).isin(selected_values)]
 
     salary_range = selections.get("salary_range")
@@ -529,25 +765,32 @@ def render_kpi_row(data: pd.DataFrame) -> None:
         ("Mean base salary", average_base, 2, "Average base salary"),
         ("Median base salary", median_base, 2, "Median base salary"),
     ]
-    if "Overtime_Pay" in data.columns:
-        metrics.append(
-            (
-                "Mean overtime pay",
-                float(data["Overtime_Pay"].mean()),
-                2,
-                "Average overtime pay",
-            )
-        )
     columns = st.columns(len(metrics), gap="small")
-    for column, metric in zip(columns, metrics):
-        render_metric_card(column, *metric)
+    for column, (label, value, decimals, caption) in zip(columns, metrics):
+        if value >= 1_000_000_000:
+            display = f"{value / 1_000_000_000:.2f}B"
+        elif value >= 1_000_000:
+            display = f"{value / 1_000_000:.2f}M"
+        elif value >= 1_000:
+            display = f"{value / 1_000:.2f}K"
+        else:
+            display = format_number(value, decimals)
+        with column:
+            st.metric(label, display, help=caption)
 
 
 def finish_figure(fig: go.Figure, title: str, height: int = 370) -> go.Figure:
     """Apply shared layout and transition settings to a Plotly figure."""
     fig.update_layout(
         template="salary_insights",
-        title={"text": title, "x": 0, "xanchor": "left"},
+        title={
+            "text": title,
+            "x": 0,
+            "xanchor": "left",
+            "font": {"family": "Inter, Arial, sans-serif", "color": INK, "size": 16},
+        },
+        paper_bgcolor=WHITE,
+        plot_bgcolor=WHITE,
         height=height,
         transition={"duration": 350, "easing": "cubic-in-out"},
         hovermode="closest",
@@ -836,13 +1079,14 @@ def grade_salary_chart(data: pd.DataFrame) -> tuple[go.Figure, str]:
 
 def show_chart(fig: go.Figure, key: str) -> None:
     """Display a Plotly chart using the shared responsive layout."""
-    st.plotly_chart(
-        fig,
-        width="stretch",
-        theme=None,
-        key=key,
-        config={"displayModeBar": False, "responsive": True},
-    )
+    with st.container(border=True):
+        st.plotly_chart(
+            fig,
+            width="stretch",
+            theme=None,
+            key=key,
+            config={"displayModeBar": False, "responsive": True},
+        )
 
 
 def show_takeaway(text: str) -> None:
@@ -1009,17 +1253,20 @@ def render_empty_state() -> None:
 def main() -> None:
     st.set_page_config(
         page_title="Employee Salary Insights",
-        page_icon=None,
+        page_icon="📊",
         layout="wide",
         initial_sidebar_state="expanded",
     )
     configure_plotly_template()
     inject_styles()
 
-    st.title("Employee salary insights")
     st.markdown(
-        '<p class="muted-copy">A clear view of base pay, overtime and longevity pay '
-        "across the cleaned salary records.</p>",
+        '<section class="dashboard-hero">'
+        '<div class="dashboard-eyebrow">Salary analytics</div>'
+        '<h1>Employee salary insights</h1>'
+        '<p class="muted-copy">A clear, interactive view of base pay, overtime and longevity pay '
+        "across the cleaned salary records.</p>"
+        "</section>",
         unsafe_allow_html=True,
     )
 
@@ -1050,22 +1297,36 @@ def main() -> None:
     else:
         render_kpi_row(filtered)
 
-    overview_tab, compensation_tab, departments_tab, profile_tab, insights_tab = st.tabs(
-        ["Overview", "Compensation", "Departments", "Salary profile", "Key insights"]
+    active_view = st.pills(
+        "",
+        options=["Overview", "Compensation", "Departments", "Salary profile", "Key insights"],
+        format_func=lambda label: {
+            "Overview": "Overview",
+            "Compensation": "Compensation",
+            "Departments": "Departments",
+            "Salary profile": "Profile",
+            "Key insights": "Insights",
+        }[label],
+        default="Overview",
+        selection_mode="single",
+        key="dashboard_view",
+        label_visibility="collapsed",
+        width="stretch",
+        wrap=False,
     )
-    with overview_tab:
+    if active_view == "Overview":
         if not filtered.empty:
             render_overview(filtered)
-    with compensation_tab:
+    elif active_view == "Compensation":
         if not filtered.empty:
             render_compensation(filtered)
-    with departments_tab:
+    elif active_view == "Departments":
         if not filtered.empty:
             render_departments(filtered)
-    with profile_tab:
+    elif active_view == "Salary profile":
         if not filtered.empty:
             render_salary_profile(filtered)
-    with insights_tab:
+    elif active_view == "Key insights":
         render_key_insights(audit)
 
 
